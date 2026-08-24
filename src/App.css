@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background-color: #000;
+  color: #333;
+}
+
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  max-width: 450px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: black;
+}
+
+.bg-video-element {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.scrollable {
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.start-screen {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  padding: 30px;
+  text-align: center;
+  box-sizing: border-box;
+}
+.start-screen h2 { color: #f8c471; margin-bottom: 10px; font-size: 22px; }
+.start-btn {
+  padding: 15px 35px;
+  background: #d35400;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(211, 84, 0, 0.6);
+}
+
+.pov-scene {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ЯРИАНЫ БӨМБӨЛГИЙГ ТОЛГОЙН ДЭЭД ТАЛД БАЙРЛУУЛСАН ХЭСЭГ */
+.speech-bubble-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 35px;
+  box-sizing: border-box;
+}
+
+.speech-bubble {
+  background: rgba(255, 255, 255, 0.95);
+  color: #222;
+  padding: 16px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+  max-width: 82%;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+/* Бөмбөлөгний сүүл (доошоо толгой руу чиглэнэ) */
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 14px 12px 0 12px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.95) transparent transparent transparent;
+}
+
+.cursor { animation: blink 1s infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.choices-bottom {
+  position: absolute;
+  bottom: 35px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.choice-btn {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid #f8c471;
+  color: white;
+  padding: 14px;
+  width: 100%;
+  border-radius: 12px;
+  font-size: 15px;
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+}
+.choice-btn:active { background: #d35400; }
+
+.content-wrapper { 
+  position: relative; 
+  z-index: 10; 
+  padding: 40px 20px; 
+  color: white; 
+  text-align: center; 
+}
+.surprise-header h1 { color: #f8c471; font-size: 24px; margin-bottom: 5px; }
+
+.digital-ticket { 
+  display: flex; 
+  background: white; 
+  border-radius: 15px; 
+  color: black; 
+  margin: 25px 0; 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6); 
+  text-align: left; 
+}
+.ticket-left { flex: 2.5; padding: 18px; border-right: 2px dashed #ccc; }
+.ticket-right { 
+  flex: 1; 
+  padding: 18px; 
+  background: #f8c471; 
+  border-radius: 0 15px 15px 0; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
+  color: white; 
+}
+.ticket-badge { background: #d35400; color: white; padding: 4px 8px; border-radius: 15px; font-size: 9px; font-weight: bold; margin-bottom: 8px; display: inline-block;}
+.ticket-title { font-size: 24px; font-weight: bold; margin: 0 0 5px 0; }
+.ticket-subtitle { font-size: 10px; color: #666; margin-bottom: 12px; }
+.info-block { margin-bottom: 8px; }
+.info-block .label { font-size: 9px; color: #999; }
+.info-block .value { font-size: 12px; font-weight: bold; }
+.stub-title { font-size: 13px; font-weight: bold; margin: 0 0 8px 0; }
+.stub-guest { font-size: 11px; font-weight: bold; text-align: center; margin: 0;}
+
+.memory-form-box { background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px); text-align: left; margin-top: 25px; }
+.memory-form-box h3 { color: #f8c471; margin-top: 0; }
+.memory-form-box p { font-size: 12px; color: #ddd; margin-bottom: 12px; }
+.memory-form-box form { display: flex; flex-direction: column; gap: 10px; }
+.memory-form-box textarea { padding: 10px; border-radius: 8px; border: none; font-family: inherit; resize: none; outline: none; }
+.memory-form-box button { padding: 12px; background: #d35400; color: white; border: none; border-radius: 8px; font-weight: bold; }
+.memories-gallery { margin-top: 25px; display: flex; flex-direction: column; gap: 12px; }
+.memory-card { background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; backdrop-filter: blur(5px); text-align: left;}
+.memory-card img { width: 100%; border-radius: 8px; margin-bottom: 8px; }
+.memory-card p { margin: 0; font-size: 13px; font-style: italic; color: white;}
+
+.fade-in { animation: fadeIn 0.8s ease-in; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.falling-leaves { position: absolute; top: -10%; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+.leaf { position: absolute; font-size: 20px; animation: fall linear infinite; opacity: 0.8; }
+.leaf:nth-child(1) { left: 15%; animation-duration: 12s; }
+.leaf:nth-child(2) { left: 45%; animation-duration: 15s; animation-delay: 2s; }
+.leaf:nth-child(3) { left: 80%; animation-duration: 10s; animation-delay: 4s; }
+@keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); } 100% { transform: translateY(110vh) rotate(360deg); } }
